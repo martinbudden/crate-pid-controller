@@ -9,23 +9,29 @@ that is each release may contain incompatible API changes.
 
 Once the API has stabilized this project will adopt semantic versioning, the first release to do so will be `0.2.0`.
 
-## [0.1.16] - 2026-12-xx
-
-### Changed
-
-- moved `MaxSize` trait out of `serde` into storage.
+## [0.1.16] - 2026-12-01
 
 ### Added
 
 - `nalgebra` feature flag so vector PID controllers can use `vqm` or `nalgebra`.
 - `GainOne` trait.
 
+### Changed
+
+- Updated to `vqm` `0.1.22`.
+- Updated to `signal-filters` `0.1.19`.
+- moved `MaxSize` trait out of `serde` into storage.
+
+### Fixed
+
+- fixed `with_ki` functions to set `ki_saved`.
+
 ## [0.1.15] - 2026-11-21
 
 ### Changed
 
-- Updated to `signal-filters` `0.1.17`.
-- Updated to `vqm` `0.1.20`.
+- Updated to `vqm` `0.1.21`.
+- Updated to `signal-filters` `0.1.18`.
 
 ## [0.1.14] - 2026-11-12
 
@@ -35,8 +41,8 @@ Once the API has stabilized this project will adopt semantic versioning, the fir
 
 ### Changed
 
-- Updated to `signal-filters` `0.1.17`.
 - Updated to `vqm` `0.1.20`.
+- Updated to `signal-filters` `0.1.17`.
 
 ## [0.1.13] - 2026-10-28
 
@@ -46,8 +52,8 @@ Once the API has stabilized this project will adopt semantic versioning, the fir
 
 ### Changed
 
-- Updated to `signal-filters` `0.1.16`.
 - Updated to `vqm` `0.1.19`.
+- Updated to `signal-filters` `0.1.16`.
 
 ### Removed
 
@@ -62,9 +68,9 @@ Once the API has stabilized this project will adopt semantic versioning, the fir
 
 ### Changed
 
+- Updated to `signal-filters` `0.1.15`.
 - README.md uses svg version of PIDSK equation.
 - Changed `.markdownlint.json` to allow more inline HTML.
-- Updated to `signal-filters` `0.1.15`.
 
 ## [0.1.11] - 2026-10-03
 

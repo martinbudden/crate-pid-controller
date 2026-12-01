@@ -6,7 +6,7 @@ test-storage = [ "test", "--no-default-features", "--features", "storage"]
 test-vqm = [ "test", "--no-default-features", "--features", "vqm"]
 test-all-vqm = [ "test", "--features", "vqm, serde ,storage"]
 test-nalgebra = [ "test", "--no-default-features", "--features", "nalgebra"]
-test-all-nalgebra = [ "test", "--features", "nalgebra, serde ,storage"]
+test-nalgebra-serde-storage = [ "test", "--no-default-features", "--features", "nalgebra, serde, storage"]
 
 check-none = [ "check", "--no-default-features"]
 check-serde = [ "check", "--no-default-features", "--features", "serde"]
@@ -14,7 +14,7 @@ check-storage = [ "check", "--no-default-features", "--features", "storage"]
 check-vqm = [ "check", "--no-default-features", "--features", "vqm"]
 check-all-vqm = [ "check", "--features", "vqm, serde, storage"]
 check-nalgebra = [ "check", "--no-default-features", "--features", "nalgebra"]
-check-all-nalgebra = [ "check", "--features", "nalgebra, serde, storage"]
+check-nalgebra-serde-storage = [ "check", "--no-default-features", "--features", "nalgebra, serde, storage"]
 
 tp = "tarpaulin --ignore-tests --run-types Tests"
 dc = ["tarpaulin", "--doc", "--ignore-tests", "--run-types", "Doctests", "--features", "vqm"]
