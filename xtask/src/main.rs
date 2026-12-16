@@ -22,24 +22,12 @@ fn run_ci_pipeline() {
         ("fmt", &["--check"]),
         ("clippy", &["--all-targets", "--", "-D", "warnings"]),
         ("check", &["--no-default-features"]),
-        ("check", &["--no-default-features", "--features", "serde"]),
-        ("check", &["--no-default-features", "--features", "storage"]),
-        ("check", &["--no-default-features", "--features", "serde, storage, vqm"]),
-        (
-            "check",
-            &["--no-default-features", "--features", "serde, storage, nalgebra"],
-        ),
+        ("check", &["--no-default-features", "--features", "vqm"]),
+        ("check", &["--no-default-features", "--features", "nalgebra"]),
         ("test", &["--no-default-features"]),
         ("test", &["--no-default-features", "--features", "vqm"]),
         ("test", &["--no-default-features", "--features", "nalgebra"]),
-        ("test", &["--no-default-features", "--features", "serde"]),
-        ("test", &["--no-default-features", "--features", "storage"]),
-        ("test", &["--no-default-features", "--features", "serde, storage, vqm"]),
-        (
-            "test",
-            &["--no-default-features", "--features", "serde, storage, nalgebra"],
-        ),
-        ("doc", &["--no-deps", "--features", "serde, storage, vqm"]),
+        ("doc", &["--no-deps", "--features", "vqm"]),
         ("publish", &["--dry-run"]),
     ];
 
@@ -52,7 +40,7 @@ fn run_ci_pipeline() {
 }
 
 fn run_msrv_check() {
-    println!("🚀 Running: cargo +1.89.0 check --lib --features serde");
+    println!("🚀 Running: cargo +1.89.0 check --lib --features vqm");
 
     // We invoke cargo, passing the toolchain string as the very first argument
     let status = Command::new("cargo")
@@ -60,7 +48,7 @@ fn run_msrv_check() {
         .arg("check")
         .arg("--lib")
         .arg("--features")
-        .arg("serde")
+        .arg("vqm")
         .status();
 
     check_status(status, "check-msrv");

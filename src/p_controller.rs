@@ -3,11 +3,6 @@ use num_traits::Zero;
 
 use crate::{GainOne, PErrors, PGains};
 
-#[cfg(feature = "serde")]
-use ::serde::{Deserialize, Serialize};
-#[cfg(feature = "storage")]
-use {postcard::experimental::max_size::MaxSize, sequential_storage::map::PostcardValue};
-
 /// `PController` using `f32` values.
 pub type PControllerf32 = PController<f32>;
 
@@ -17,8 +12,6 @@ pub type PControllerf64 = PController<f64>;
 /// Pure P-controller.
 /// `PControllerf32` and `PControllerf64` aliases are available.<br>
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[cfg_attr(feature = "storage", derive(MaxSize))]
 pub struct PController<T> {
     gains: PGains<T>,
 
@@ -26,9 +19,6 @@ pub struct PController<T> {
 
     error: T,
 }
-
-#[cfg(feature = "storage")]
-impl<T> PostcardValue<'_> for PController<T> where T: Serialize + MaxSize + for<'de> Deserialize<'de> {}
 
 /// Default `PController`.
 /// ```
@@ -191,17 +181,9 @@ mod test_traits {
     use super::*;
 
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
-    #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
-    #[cfg(feature = "storage")]
-    fn is_storage<T: MaxSize + for<'a> PostcardValue<'a>>() {}
 
     #[test]
     fn normal_types() {
         is_full::<PControllerf32>();
-        #[cfg(feature = "serde")]
-        is_serde::<PControllerf32>();
-        #[cfg(feature = "storage")]
-        is_storage::<PControllerf32>();
     }
 }

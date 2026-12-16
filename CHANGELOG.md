@@ -9,6 +9,17 @@ that is each release may contain incompatible API changes.
 
 Once the API has stabilized this project will adopt semantic versioning, the first release to do so will be `0.2.0`.
 
+## [0.1.17] - 2026-12-xx
+
+### Changed
+
+- Updated to `vqm` `0.1.2x`.
+- Updated to `signal-filters` `0.1.1x`.
+
+### Removed
+
+- removed `serde` and `storage` features.
+
 ## [0.1.16] - 2026-12-01
 
 ### Added

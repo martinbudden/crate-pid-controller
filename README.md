@@ -25,7 +25,6 @@ This crate is `no_std`, `no alloc`, `no panic`, `no unwrap`, `no expect`, and th
 - **Optimized update functions** for common **P**, **PI**, **PD**, and other configurations.
 - **`f32` and `f64` scalar variants**.
 - **`Vector2f32`, `Vector3f32`, `Vector3f32`, and corresponding `f64` vector variants**.
-- **Optional `serde` support**: enable the `serde` feature to add `Serialize` and `Deserialize`.
 
 For cases where the full functionality of a `PidskController` is required, partial forms are provided:
 

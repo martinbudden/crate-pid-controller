@@ -4,11 +4,6 @@ use num_traits::Zero;
 
 use crate::{GainOne, PdErrors, PdGains};
 
-#[cfg(feature = "serde")]
-use ::serde::{Deserialize, Serialize};
-#[cfg(feature = "storage")]
-use {postcard::experimental::max_size::MaxSize, sequential_storage::map::PostcardValue};
-
 /// `PdController` using `f32` values.
 pub type PdControllerf32 = PdController<f32, f32>;
 
@@ -22,8 +17,6 @@ pub type PdControllerf64 = PdController<f64, f64>;
 /// (In the "dependent PID" notation `kc` and `tau_d` parameters are used, where `kp = kc` and `kd = kc*tau_d`).
 ///
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[cfg_attr(feature = "storage", derive(MaxSize))]
 pub struct PdController<T, R> {
     gains: PdGains<T>,
     measurement_previous: T,
@@ -34,9 +27,6 @@ pub struct PdController<T, R> {
     error_derivative: T,
     _marker: PhantomData<R>,
 }
-
-#[cfg(feature = "storage")]
-impl<T, R> PostcardValue<'_> for PdController<T, R> where T: Serialize + MaxSize + for<'de> Deserialize<'de> {}
 
 /// Default `PdController`.
 /// ```
@@ -311,17 +301,9 @@ mod test_traits {
     use super::*;
 
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
-    #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
-    #[cfg(feature = "storage")]
-    fn is_storage<T: MaxSize + for<'a> PostcardValue<'a>>() {}
 
     #[test]
     fn normal_types() {
         is_full::<PdControllerf32>();
-        #[cfg(feature = "serde")]
-        is_serde::<PdControllerf32>();
-        #[cfg(feature = "storage")]
-        is_storage::<PdControllerf32>();
     }
 }

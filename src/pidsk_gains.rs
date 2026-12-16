@@ -1,11 +1,6 @@
 use num_traits::Zero;
 
 use crate::GainOne;
-#[cfg(feature = "serde")]
-use ::serde::{Deserialize, Serialize};
-
-#[cfg(feature = "storage")]
-use {postcard::experimental::max_size::MaxSize, sequential_storage::map::PostcardValue};
 
 /// `PidskGains` using `f32` values.
 pub type PidskGainsf32 = PidskGains<f32>;
@@ -21,8 +16,6 @@ pub type PidskGainsf64 = PidskGains<f64>;
 /// (In the "dependent PID" notation `kc`, `tau_i`, and `tau_d` parameters are used, where `kp = kc`, `ki = kc/tau_i`, `kd = kc*tau_d`).
 ///
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[cfg_attr(feature = "storage", derive(MaxSize))]
 pub struct PidskGains<T> {
     /// proportional gain.
     pub kp: T,
@@ -35,9 +28,6 @@ pub struct PidskGains<T> {
     /// setpoint derivative gain ('kick').
     pub kk: T,
 }
-
-#[cfg(feature = "storage")]
-impl<T> PostcardValue<'_> for PidskGains<T> where T: Serialize + MaxSize + for<'de> Deserialize<'de> {}
 
 impl<T> Default for PidskGains<T>
 where
@@ -105,17 +95,9 @@ mod test_traits {
     use super::*;
 
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
-    #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
-    #[cfg(feature = "storage")]
-    fn is_storage<T: MaxSize + for<'a> PostcardValue<'a>>() {}
 
     #[test]
     fn normal_types() {
         is_full::<PidskGainsf32>();
-        #[cfg(feature = "serde")]
-        is_serde::<PidskGainsf32>();
-        #[cfg(feature = "storage")]
-        is_storage::<PidskGainsf32>();
     }
 }
